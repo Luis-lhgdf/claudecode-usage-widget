@@ -3,6 +3,20 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
 versionamento em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.1] — 2026-09-10
+
+### Corrigido
+
+- **A consulta ao `/usage` não carrega mais os servidores MCP do perfil.**
+  `claude -p` sobe, por padrão, todos os servidores MCP configurados para o
+  usuário. Na máquina de origem eram quatro, e cada consulta do widget abria
+  cerca de vinte processos e 1 GB de memória por alguns segundos, só para ler
+  três percentuais. Com o intervalo de 30 segundos, isso virava um solavanco a
+  cada meio minuto numa máquina com pouca memória livre. Agora o CLI é chamado
+  com `--strict-mcp-config` apontando para um JSON sem servidores
+  (`~/.ccwidget/mcp-vazio.json`, criado na primeira consulta): um processo,
+  cerca de 260 MB, metade do tempo, e o mesmo texto de saída.
+
 ## [0.6.0] — 2026-09-03
 
 ### Alterado

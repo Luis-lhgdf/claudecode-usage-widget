@@ -101,6 +101,24 @@ def parse_usage_output(text: str) -> dict:
     return limits
 
 
+def _mcp_config_vazio() -> str:
+    """Caminho de um JSON sem servidores MCP, para o CLI subir sozinho.
+
+    `claude -p` carrega todos os servidores MCP configurados no perfil do
+    usuario. Medido em 10/09/2026: cada consulta abria ~20 processos e ~1 GB
+    de RAM so para ler o /usage. Com --strict-mcp-config apontando para este
+    arquivo vazio, o CLI sobe sem MCP nenhum: um processo, ~260 MB, metade
+    do tempo. O texto do /usage e o mesmo.
+    """
+    from .config import CONFIG_DIR
+
+    caminho = CONFIG_DIR / "mcp-vazio.json"
+    if not caminho.exists():
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        caminho.write_text('{"mcpServers": {}}', encoding="utf-8")
+    return str(caminho)
+
+
 def fetch(timeout: int = 90, executable: str = "claude") -> dict:
     """Roda o comando e devolve as janelas encontradas.
 
@@ -109,7 +127,10 @@ def fetch(timeout: int = 90, executable: str = "claude") -> dict:
     """
     try:
         proc = subprocess.run(
-            [executable, "-p", "/usage"],
+            [
+                executable, "-p", "/usage",
+                "--strict-mcp-config", "--mcp-config", _mcp_config_vazio(),
+            ],
             capture_output=True,
             text=True,
             encoding="utf-8",

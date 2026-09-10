@@ -68,7 +68,7 @@ Para atualizar, basta `git pull` e rodar o instalador de novo — ele reinicia o
 
 ## De onde vêm os números
 
-Uma fonte só, a oficial: o widget roda `claude -p "/usage"` e interpreta a saída. É comando local, sem resposta de modelo — **não consome tokens**. A primeira consulta sai ao abrir a janela; depois roda a cada 10 minutos (no menu: 30 s, 1, 2, 5, 10, 15, 30, 60 minutos ou só manual) e sob demanda no `↻`.
+Uma fonte só, a oficial: o widget roda `claude -p "/usage"` e interpreta a saída. É comando local, sem resposta de modelo — **não consome tokens**. A primeira consulta sai ao abrir a janela; depois roda a cada 10 minutos (no menu: 30 s, 1, 2, 5, 10, 15, 30, 60 minutos ou só manual) e sob demanda no `↻`. O CLI é iniciado sem os servidores MCP do seu perfil (`--strict-mcp-config`), então a consulta é leve mesmo nos intervalos curtos.
 
 Durante a consulta a seta gira e as barras viram um segmento correndo na pista. Sem dado, o widget mostra `--` e diz que não tem dado — ele não estima consumo por conta própria.
 
@@ -151,7 +151,7 @@ Ele pergunta no terminal o que fazer com as preferências — manter, para uma r
 
 Floating desktop widget for Claude Code limits — 5-hour session window and weekly limit, always on top, minimized ring or full panel, light and dark themes.
 
-Numbers come from one official source: the widget runs `claude -p "/usage"` and parses its output. Local command, no model response, no tokens spent; on open, then every 10 minutes (configurable: 30 s to 1 h, or manual only) and on demand. It never estimates usage on its own — with no data, it says so.
+Numbers come from one official source: the widget runs `claude -p "/usage"` and parses its output. Local command, no model response, no tokens spent; on open, then every 10 minutes (configurable: 30 s to 1 h, or manual only) and on demand. The CLI is started without your profile's MCP servers (`--strict-mcp-config`), so each query stays light. It never estimates usage on its own — with no data, it says so.
 
 Requires the Claude Code CLI on `PATH` and Python 3.10+. No packages to install. **Interface is in Portuguese.**
 
