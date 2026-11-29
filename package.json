@@ -1,0 +1,41 @@
+{
+  "name": "claudecode-usage-widget",
+  "version": "0.7.0",
+  "description": "Widget de desktop com os limites de uso do Claude Code (sessão de 5 horas e limite semanal), sempre acima das outras janelas. Sem dependências.",
+  "type": "module",
+  "bin": {
+    "claudecode-usage-widget": "lancador.mjs",
+    "ccwidget": "lancador.mjs"
+  },
+  "files": [
+    "lancador.mjs",
+    "run_widget.pyw",
+    "ccwidget/**/*.py",
+    "ccwidget/cc-widget.ico",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ],
+  "keywords": [
+    "claude-code",
+    "claude",
+    "usage",
+    "widget",
+    "windows",
+    "rate-limit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Luis-lhgdf/claudecode-usage-widget.git"
+  },
+  "homepage": "https://luisfonseca.com.br/claudecode-usage-widget",
+  "bugs": "https://github.com/Luis-lhgdf/claudecode-usage-widget/issues",
+  "license": "MIT",
+  "author": "Luis Gomes"
+}

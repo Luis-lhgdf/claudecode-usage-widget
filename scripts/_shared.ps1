@@ -85,7 +85,8 @@ function New-Atalho {
 
     # Sem isto o atalho herda o icone do pythonw.exe, e na area de trabalho
     # aparece o logo do Python em vez do mascote.
-    $icone = Join-Path $Repo "assets\cc-widget.ico"
+    # O icone mora dentro do pacote (ccwidget/), para ir junto na instalacao pelo PyPI.
+    $icone = Join-Path $Repo "ccwidget\cc-widget.ico"
     if (Test-Path $icone) {
         $link.IconLocation = "$icone,0"
     }

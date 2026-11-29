@@ -3,6 +3,9 @@
     python -m ccwidget          abre o widget flutuante
     python -m ccwidget usage    consulta o /usage e grava para o widget
     python -m ccwidget report   imprime os percentuais no terminal
+    python -m ccwidget atalho   cria o atalho na area de trabalho
+
+Pelo npm: npx claudecode-usage-widget (ou, instalado com npm install -g, ccwidget).
 """
 
 from __future__ import annotations
@@ -113,6 +116,10 @@ def main() -> None:
         _report()
     elif command == "usage":
         _usage()
+    elif command == "atalho":
+        from .atalho import criar
+
+        sys.exit(criar())
     elif command in ("-h", "--help", "help"):
         print(__doc__)
     else:

@@ -93,5 +93,13 @@ def fetch_latest(url: str = VERSION_URL, timeout: int = TIMEOUT_SECONDS) -> str 
 
 
 def comando_de_atualizacao(repo: Path = REPO_DIR) -> str:
-    """Linha de PowerShell que puxa o codigo novo e reinstala."""
-    return f'cd "{repo}"; git pull; .\scripts\install.ps1'
+    """Linha de PowerShell que traz a versao nova, conforme como o widget foi instalado.
+
+    Clone do repositorio: git pull e o instalador. Pacote do npm: npm install -g
+    (pelo npx, a proxima execucao ja baixa a versao nova). Pelo pip: pip install -U.
+    """
+    if (repo / ".git").exists():
+        return f'cd "{repo}"; git pull; .\scripts\install.ps1'
+    if "node_modules" in str(repo):
+        return "npm install -g claudecode-usage-widget@latest"
+    return "python -m pip install -U claudecode-usage-widget"
