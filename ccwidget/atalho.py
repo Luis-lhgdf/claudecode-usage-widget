@@ -1,9 +1,9 @@
-"""Atalho na area de trabalho para quem instalou pelo PyPI.
+"""Atalho na area de trabalho para quem instalou pelo npm.
 
 Quem clona o repositorio tem o scripts/install.ps1, que cria o atalho. Quem
-instala com `pipx install claudecode-usage-widget` nao tem essa pasta: o
-comando `ccwidget atalho` faz o mesmo -- pythonw.exe (sem janela de console)
-abrindo `-m ccwidget`, com o icone do mascote.
+instala pelo npm nao tem o instalador: o comando `ccwidget atalho` faz o
+mesmo -- pythonw.exe (sem janela de console) abrindo o run_widget.pyw do
+pacote, com o icone do mascote.
 
 O atalho e criado pelo proprio Windows (WScript.Shell via PowerShell), sem
 dependencia extra. Nada roda na inicializacao do sistema.
@@ -21,7 +21,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def pythonw() -> Path:
-    """pythonw.exe do mesmo Python que esta rodando (o do pipx, se for o caso)."""
+    """pythonw.exe do mesmo Python que esta rodando (o que o lancador do npm escolheu, se for o caso)."""
     exe = Path(sys.executable)
     candidato = exe.with_name("pythonw.exe")
     return candidato if candidato.exists() else exe
@@ -36,7 +36,7 @@ def argumentos() -> tuple[str, Path | None]:
     """O que o atalho passa ao pythonw e a pasta de trabalho.
 
     Com o run_widget.pyw ao lado do pacote (clone ou npm), abre por ele, que poe
-    a pasta no sys.path. Instalado pelo pip, `-m ccwidget` ja encontra o pacote.
+    a pasta no sys.path. Sem ele, `-m ccwidget` (pacote ja importavel).
     """
     pyw = RAIZ / "run_widget.pyw"
     if pyw.exists():
@@ -68,7 +68,7 @@ def criar() -> int:
     if "node_modules" in str(RAIZ) and "_npx" in str(RAIZ):
         print("Aviso: rodando pelo npx, a pasta do widget e temporaria e o atalho pode parar de")
         print("funcionar quando o cache do npm for limpo. Para um atalho fixo:")
-        print("  npm install -g claudecode-usage-widget   e depois   ccwidget atalho")
+        print("  npm install -g @luis-lhgdf/claudecode-usage-widget   e depois   ccwidget atalho")
     try:
         saida = subprocess.run(
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", script_do_atalho(pythonw(), ICONE, args=args, pasta=pasta)],

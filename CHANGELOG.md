@@ -7,7 +7,7 @@ versionamento em [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- **Instalação pelo npm:** `npm install -g claudecode-usage-widget` (ou `npx claudecode-usage-widget`
+- **Instalação pelo npm:** `npm install -g @luis-lhgdf/claudecode-usage-widget` (ou `npx @luis-lhgdf/claudecode-usage-widget`
   para experimentar). O pacote leva os mesmos arquivos Python; um lançador em Node acha o Python 3.10+
   da máquina e abre o widget com `pythonw`, sem janela de console.
 - **`ccwidget atalho`:** cria o atalho na área de trabalho, com o ícone do mascote, para quem não
@@ -16,7 +16,7 @@ versionamento em [SemVer](https://semver.org/lang/pt-BR/).
 ### Alterado
 
 - O aviso de versão nova mostra o comando certo para cada forma de instalação: `git pull` e o
-  instalador no clone, `npm install -g …@latest` pelo npm, `pip install -U` pelo pip.
+  instalador no clone, `npm install -g …@latest` pelo npm.
 - O ícone mudou de `assets/` para `ccwidget/cc-widget.ico`, para ir junto no pacote.
 
 ## [0.6.1] — 2026-09-10

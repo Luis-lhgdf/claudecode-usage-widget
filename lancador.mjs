@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lançador do CC Widget pelo npm: `npx claudecode-usage-widget` ou, instalado, `ccwidget`.
+// Lançador do CC Widget pelo npm: `npx @luis-lhgdf/claudecode-usage-widget` ou, instalado, `ccwidget`.
 //
 // O widget é Python (só biblioteca padrão). O pacote do npm apenas distribui os arquivos;
 // este lançador acha um Python 3.10+ na máquina e:

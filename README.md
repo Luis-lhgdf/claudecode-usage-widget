@@ -31,12 +31,12 @@ Projeto não-oficial
 Pelo npm (o mais rápido):
 
 ```powershell
-npm install -g claudecode-usage-widget
+npm install -g @luis-lhgdf/claudecode-usage-widget
 ccwidget atalho
 ```
 
 O primeiro comando instala; o segundo cria o atalho na área de trabalho com o ícone do mascote. Depois é
-só clicar no atalho, ou rodar `ccwidget`. Para só experimentar, sem instalar: `npx claudecode-usage-widget`.
+só clicar no atalho, ou rodar `ccwidget`. Para só experimentar, sem instalar: `npx @luis-lhgdf/claudecode-usage-widget`.
 O pacote do npm leva os mesmos arquivos Python; o Node só acha o Python da máquina e abre o widget.
 
 Pelo repositório:
@@ -56,7 +56,7 @@ O instalador cria o atalho na área de trabalho, registra a versão e abre o wid
 | `scripts/uninstall.ps1` | **Desinstala.** Fecha o widget e remove o atalho. Pergunta no terminal se as preferências ficam ou se `~/.ccwidget` vai embora também (`-Manter` e `-Tudo` respondem de antemão) |
 | `run_widget.pyw` | **Abre o widget** sem passar pelo instalador. A extensão `.pyw` faz o Windows usar `pythonw.exe`, sem janela de console |
 
-Para atualizar: pelo npm, `npm install -g claudecode-usage-widget@latest`; pelo repositório, `git pull` e rodar o instalador de novo — ele reinicia o widget na versão nova. Não é preciso lembrar de conferir: uma vez por dia o widget lê a versão publicada no GitHub e avisa no painel quando há uma mais nova, com o comando pronto para copiar (**⚙ › Avisar de novas versões** desliga a checagem, e com ela qualquer acesso à rede).
+Para atualizar: pelo npm, `npm install -g @luis-lhgdf/claudecode-usage-widget@latest`; pelo repositório, `git pull` e rodar o instalador de novo — ele reinicia o widget na versão nova. Não é preciso lembrar de conferir: uma vez por dia o widget lê a versão publicada no GitHub e avisa no painel quando há uma mais nova, com o comando pronto para copiar (**⚙ › Avisar de novas versões** desliga a checagem, e com ela qualquer acesso à rede).
 
 ## Modos
 

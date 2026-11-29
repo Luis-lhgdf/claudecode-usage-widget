@@ -1,5 +1,5 @@
 {
-  "name": "claudecode-usage-widget",
+  "name": "@luis-lhgdf/claudecode-usage-widget",
   "version": "0.7.0",
   "description": "Widget de desktop com os limites de uso do Claude Code (sessão de 5 horas e limite semanal), sempre acima das outras janelas. Sem dependências.",
   "type": "module",

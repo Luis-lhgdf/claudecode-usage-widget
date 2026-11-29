@@ -5,7 +5,7 @@
     python -m ccwidget report   imprime os percentuais no terminal
     python -m ccwidget atalho   cria o atalho na area de trabalho
 
-Pelo npm: npx claudecode-usage-widget (ou, instalado com npm install -g, ccwidget).
+Pelo npm: npx @luis-lhgdf/claudecode-usage-widget (ou, instalado com npm install -g, ccwidget).
 """
 
 from __future__ import annotations
